@@ -137,6 +137,8 @@ details[open ] summary::after{content:"–"}
 details p{color:#3D4A41;padding:0 0 18px;font-size:.97rem}
 /* final / form */
 .final{background:linear-gradient(160deg,var(--deep) 0%,var(--deepest) 100%);color:#EAF2E4}
+.film-frame{max-width:880px;margin:36px auto 0;border-radius:20px;overflow:hidden;background:var(--deepest);box-shadow:0 24px 60px rgba(16,61,43,.28)}
+.film-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--deepest)}
 .final h2{color:#fff}
 .form-card{background:var(--cream);border-radius:24px;max-width:560px;margin:0 auto;padding:34px 30px;box-shadow:0 30px 60px rgba(0,0,0,.3);color:var(--ink)}
 .form-card h3{font-size:1.35rem;font-weight:800;text-align:center}
@@ -427,7 +429,25 @@ footer{background:var(--deepest);color:#C9D8C6;padding:52px 0 40px}
   </div>
 </section>
 
-<!-- 10 · CADASTRO -->
+<!-- 10 · FILME OFICIAL -->
+<section class="film">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow rv" data-i18n="film_eyebrow">Filme oficial</span>
+    <h2 class="rv" style="font-size:clamp(1.65rem,4vw,2.4rem);font-weight:800;margin-top:10px" data-i18n="film_h2">Sinta-se a empresária que você já é.</h2>
+    <p class="lead rv" style="max-width:640px;margin-left:auto;margin-right:auto" data-i18n="film_lead">Em 60 segundos: a história de quem começou limpando casas — e construiu uma empresa.</p>
+    <div class="film-frame rv">
+      <video id="filmeVideo" controls preload="none" playsinline poster="assets/filme-oficial-poster.webp" aria-label="Filme oficial do MALYZ (60 segundos)">
+        <source src="assets/filme-oficial.mp4" type="video/mp4">
+        <track kind="captions" src="assets/filme-pt.vtt" srclang="pt" label="Português" default>
+        <track kind="captions" src="assets/filme-en.vtt" srclang="en" label="English">
+        <track kind="captions" src="assets/filme-es.vtt" srclang="es" label="Español">
+      </video>
+    </div>
+    <p class="micro rv" data-i18n="film_cap">Assista com som. Legendas disponíveis em português, inglês e espanhol.</p>
+  </div>
+</section>
+
+<!-- 11 · CADASTRO -->
 <section class="final" id="cadastro">
   <div class="wrap">
     <div class="sec-head rv">
@@ -501,7 +521,7 @@ footer{background:var(--deepest);color:#C9D8C6;padding:52px 0 40px}
 </section>
 </main>
 
-<!-- 11 · RODAPÉ -->
+<!-- 12 · RODAPÉ -->
 <footer>
   <div class="foot-in">
     <div>
@@ -599,6 +619,9 @@ pt: {
   foot_tag: "O aplicativo de gestão para empresas de limpeza.", foot_privacy: "Privacidade", foot_terms: "Termos",
   foot_rights: "Todos os direitos reservados.", foot_made: "Feito para empresas de limpeza.",
   alt_home: "Tela inicial do MALYZ com a próxima faxina e a previsão da semana",
+  film_eyebrow: "Filme oficial", film_h2: "Sinta-se a empresária que você já é.",
+  film_lead: "Em 60 segundos: a história de quem começou limpando casas — e construiu uma empresa.",
+  film_cap: "Assista com som. Legendas disponíveis em português, inglês e espanhol.",
   alt_agenda: "Agenda do MALYZ com a semana organizada",
   alt_money: "Tela de dinheiro do MALYZ com valores da equipe",
   alt_closing: "Fechamento guiado da semana no MALYZ, com ganhos por helper",
@@ -685,6 +708,9 @@ en: {
   foot_tag: "The management app for cleaning companies.", foot_privacy: "Privacy", foot_terms: "Terms",
   foot_rights: "All rights reserved.", foot_made: "Made for cleaning companies.",
   alt_home: "MALYZ home screen with the next cleaning and the week's forecast",
+  film_eyebrow: "Official film", film_h2: "Feel like the business owner you already are.",
+  film_lead: "In 60 seconds: the story of someone who started out cleaning houses — and built a business.",
+  film_cap: "Watch with sound. Captions available in Portuguese, English and Spanish.",
   alt_agenda: "MALYZ schedule with the week organized",
   alt_money: "MALYZ money screen with team amounts",
   alt_closing: "MALYZ guided weekly closing, with earnings per helper",
@@ -771,6 +797,9 @@ es: {
   foot_tag: "La aplicación de gestión para empresas de limpieza.", foot_privacy: "Privacidad", foot_terms: "Términos",
   foot_rights: "Todos los derechos reservados.", foot_made: "Hecho para empresas de limpieza.",
   alt_home: "Pantalla inicial de MALYZ con la próxima limpieza y la previsión de la semana",
+  film_eyebrow: "Video oficial", film_h2: "Siéntete la empresaria que ya eres.",
+  film_lead: "En 60 segundos: la historia de quien empezó limpiando casas — y construyó una empresa.",
+  film_cap: "Míralo con sonido. Subtítulos disponibles en portugués, inglés y español.",
   alt_agenda: "Agenda de MALYZ con la semana organizada",
   alt_money: "Pantalla de dinero de MALYZ con valores del equipo",
   alt_closing: "Cierre semanal guiado de MALYZ, con ganancias por helper",
@@ -971,6 +1000,26 @@ document.getElementById('waitlistForm').addEventListener('submit', async functio
   els.forEach(function (el) { io.observe(el); });
 })();
 
+</script>
+<script>
+/* filme oficial: a trilha de legendas e o rótulo seguem o idioma do site */
+(function filmTracks() {
+  var LABELS = { pt: 'Filme oficial do MALYZ (60 segundos)', en: 'MALYZ official film (60 seconds)', es: 'Video oficial de MALYZ (60 segundos)' };
+  function sync() {
+    var v = document.getElementById('filmeVideo');
+    if (!v) return;
+    var lang = document.documentElement.lang === 'pt-BR' ? 'pt' : document.documentElement.lang;
+    if (!LABELS[lang]) lang = 'pt';
+    v.setAttribute('aria-label', LABELS[lang]);
+    for (var i = 0; i < v.textTracks.length; i++) {
+      v.textTracks[i].mode = v.textTracks[i].language === lang ? 'showing' : 'hidden';
+    }
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setTimeout(sync, 0); });
+  });
+  sync();
+})();
 </script>
 </body>
 </html>
