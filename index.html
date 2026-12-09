@@ -165,7 +165,9 @@ details p{color:#3D4A41;padding:0 0 18px;font-size:.97rem}
 /* footer */
 footer{background:var(--deepest);color:#C9D8C6;padding:52px 0 40px}
 .foot-in{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;justify-content:space-between;max-width:1120px;margin:0 auto;padding:0 20px}
-footer .logo img{height:34px;filter:brightness(0) invert(1)}
+.foot-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.foot-brand img{height:34px;width:34px}
+.foot-name{color:#fff;font-weight:800;font-size:1.3rem;letter-spacing:.22em}
 .foot-slogan{font-weight:800;color:#fff;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;margin-top:12px}
 .foot-links{display:flex;gap:22px;flex-wrap:wrap}
 .foot-links a{color:#C9D8C6;text-decoration:none;font-weight:600;font-size:.93rem}
@@ -236,7 +238,7 @@ footer .logo img{height:34px;filter:brightness(0) invert(1)}
   <div class="showcase" aria-hidden="false">
     <div class="phone left"><img src="assets/app-agenda.webp" alt="Agenda do MALYZ com a semana organizada" width="780" height="1704" data-i18n-alt="alt_agenda"></div>
     <div class="phone center"><img src="assets/app-home.webp" alt="Tela inicial do MALYZ com a próxima faxina e a previsão da semana" width="780" height="1360" data-i18n-alt="alt_home" fetchpriority="high"></div>
-    <div class="phone right"><img src="assets/app-dinheiro.webp" alt="Tela de dinheiro do MALYZ com valores da equipe" width="810" height="1728" data-i18n-alt="alt_money"></div>
+    <div class="phone right"><img src="assets/app-equipe.webp" alt="Gestão da equipe no MALYZ, com permissões por helper" width="810" height="1728" data-i18n-alt="alt_team"></div>
   </div>
   <p class="hero-caption" data-i18n="hero_caption">Telas reais do aplicativo, com dados de uma empresa de demonstração.</p>
 </section>
@@ -528,7 +530,7 @@ footer .logo img{height:34px;filter:brightness(0) invert(1)}
 <footer>
   <div class="foot-in">
     <div>
-      <a class="logo" href="#top" aria-label="MALYZ"><img src="assets/logo-horizontal.png" alt="MALYZ" width="170" height="44"></a>
+      <a class="foot-brand" href="#top" aria-label="MALYZ"><img src="assets/symbol.png" alt="" width="34" height="34"><span class="foot-name">MALYZ</span></a>
       <p class="foot-slogan">Where cleaners become CEOs.</p>
       <p style="margin-top:8px;font-size:.93rem" data-i18n="foot_tag">O aplicativo de gestão para empresas de limpeza.</p>
     </div>
