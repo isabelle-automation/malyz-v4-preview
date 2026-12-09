@@ -11,7 +11,7 @@
 <meta property="og:description" id="ogDesc" content="Organize suas faxinas, clientes, equipe e dinheiro em um único aplicativo.">
 <meta property="og:locale" id="ogLocale" content="pt_BR">
 <meta property="og:url" content="https://isabelle-automation.github.io/malyz-v4-preview/">
-<meta property="og:image" content="https://isabelle-automation.github.io/malyz-v4-preview/assets/capa-filme.webp">
+<meta property="og:image" content="https://isabelle-automation.github.io/malyz-v4-preview/assets/foto-transformacao.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" id="twTitle" content="MALYZ — Where cleaners become CEOs.">
 <meta name="twitter:description" id="twDesc" content="Organize suas faxinas, clientes, equipe e dinheiro em um único aplicativo.">
@@ -89,13 +89,6 @@ section{padding:72px 0}
 .transform-photo{border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
 .transform-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2.6}
 .transform .cta-row{margin-top:28px}
-/* film */
-.film-cover{position:relative;max-width:920px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(11,53,32,.25)}
-.film-cover img{width:100%;height:auto}
-.film-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(247,246,240,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.film-play svg{width:26px;height:26px;fill:var(--forest);margin-left:4px}
-.film-soon{position:absolute;left:16px;bottom:16px;background:rgba(11,53,32,.88);color:#fff;font-size:.8rem;font-weight:800;padding:7px 14px;border-radius:999px;letter-spacing:.03em}
-.film-caption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px}
 /* benefit blocks */
 .benefit{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:44px 0}
 .benefit + .benefit{border-top:1px solid rgba(22,75,53,.08)}
@@ -197,7 +190,6 @@ footer{background:var(--deepest);color:#C9D8C6;padding:52px 0 40px}
   .benefit.flip .b-text{order:1}.benefit.flip .b-visual{order:2}
   .stage-grid{grid-template-columns:1fr}
   .diff-list{grid-template-columns:1fr}
-  .film-play{width:60px;height:60px}
   .form-card{padding:28px 20px}
 }
 </style>
@@ -209,7 +201,6 @@ footer{background:var(--deepest);color:#C9D8C6;padding:52px 0 40px}
     <a class="logo" href="#top" aria-label="MALYZ"><img src="assets/logo-horizontal.png" alt="MALYZ" width="560" height="145"></a>
     <nav class="main">
       <a href="#beneficios" data-i18n="nav_benefits">Benefícios</a>
-      <a href="#filme" data-i18n="nav_film">O filme</a>
       <a href="#faq" data-i18n="nav_faq">Perguntas frequentes</a>
     </nav>
     <div class="header-right">
@@ -281,22 +272,6 @@ footer{background:var(--deepest);color:#C9D8C6;padding:52px 0 40px}
   </div>
 </section>
 
-<!-- 4 · FILME -->
-<section id="filme">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow" data-i18n="film_eyebrow">O filme oficial</span>
-      <h2 data-i18n="film_h2">Sua empresa. Seu dinheiro. Seu futuro.</h2>
-      <p data-i18n="film_sub">Estamos produzindo o filme oficial do MALYZ: 60 segundos sobre a jornada de quem construiu uma empresa de limpeza — e decidiu administrá-la como uma.</p>
-    </div>
-    <div class="film-cover rv">
-      <img src="assets/capa-filme.webp" alt="Empresária na mesa da cozinha, no controle da sua empresa" width="1600" height="900" loading="lazy" data-i18n-alt="alt_film_cover">
-      <div class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></div>
-      <span class="film-soon" data-i18n="film_soon">Estreia em breve</span>
-    </div>
-    <p class="film-caption" data-i18n="film_caption">O filme oficial de 60 segundos estreia aqui. Quem estiver na lista de espera assiste primeiro.</p>
-  </div>
-</section>
 
 <!-- 5 · BENEFÍCIOS -->
 <section id="beneficios" style="padding-top:20px">
@@ -551,7 +526,7 @@ pt: {
   meta_title: "MALYZ | App para empresas de limpeza — Where cleaners become CEOs.",
   meta_desc: "Você construiu seu negócio. Agora é hora de fazê-lo crescer. Organize suas faxinas, clientes, equipe e dinheiro em um único aplicativo. Entre na lista de espera gratuita.",
   og_locale: "pt_BR",
-  nav_benefits: "Benefícios", nav_film: "O filme", nav_faq: "Perguntas frequentes",
+  nav_benefits: "Benefícios", nav_faq: "Perguntas frequentes",
   cta_short: "Entrar na lista", cta_main: "Quero entrar na lista de espera", cta_micro: "Gratuita. Sem compromisso.",
   hero_h1: "Você construiu seu negócio. Agora é hora de fazê-lo crescer.",
   hero_sub: "Organize suas faxinas, clientes, equipe e dinheiro em um único aplicativo.",
@@ -564,9 +539,6 @@ pt: {
   tr_lead: "Sem caçar mensagens, sem refazer contas de cabeça, sem descobrir no fim do mês o que a semana rendeu.",
   tr_c1: "Suas faxinas agendadas", tr_c2: "Quem trabalha em cada casa", tr_c3: "Quais clientes já pagaram",
   tr_c4: "Quanto falta receber", tr_c5: "Quanto precisa pagar à equipe", tr_c6: "Organizar a próxima semana sem dezenas de mensagens",
-  film_eyebrow: "O filme oficial", film_h2: "Sua empresa. Seu dinheiro. Seu futuro.",
-  film_sub: "Estamos produzindo o filme oficial do MALYZ: 60 segundos sobre a jornada de quem construiu uma empresa de limpeza — e decidiu administrá-la como uma.",
-  film_soon: "Estreia em breve", film_caption: "O filme oficial de 60 segundos estreia aqui. Quem estiver na lista de espera assiste primeiro.",
   ben_eyebrow: "Benefícios principais", ben_h2: "Tudo da sua empresa, em um só lugar",
   b1_eyebrow: "Agenda inteligente", b1_h: "Sua semana organizada antes mesmo de começar.",
   b1_p: "Todas as faxinas em uma tela só — por dia, semana ou mês. Remarque arrastando, monte a rota do dia e saiba quem está em cada casa antes de sair de casa.",
@@ -635,13 +607,12 @@ pt: {
   alt_ratings: "Central de Avaliações do MALYZ com média da empresa e casos que precisam de atenção",
   alt_pain_photo: "Profissional de limpeza terminando uma faxina",
   alt_tr_photo: "Empresária conferindo sua empresa com tranquilidade",
-  alt_film_cover: "Empresária na mesa da cozinha, no controle da sua empresa"
 },
 en: {
   meta_title: "MALYZ | Cleaning Business App — Where cleaners become CEOs.",
   meta_desc: "You built your business. Now it's time to make it grow. Organize your cleanings, clients, team and money in a single app. Join the free waitlist.",
   og_locale: "en_US",
-  nav_benefits: "Benefits", nav_film: "The film", nav_faq: "FAQ",
+  nav_benefits: "Benefits", nav_faq: "FAQ",
   cta_short: "Join the list", cta_main: "Join the waitlist", cta_micro: "Free. No commitment.",
   hero_h1: "You built your business. Now it's time to make it grow.",
   hero_sub: "Organize your cleanings, clients, team and money in a single app.",
@@ -654,9 +625,6 @@ en: {
   tr_lead: "No digging through messages, no redoing math in your head, no finding out at the end of the month what the week actually paid.",
   tr_c1: "Your cleanings scheduled", tr_c2: "Who works in each home", tr_c3: "Which clients have already paid",
   tr_c4: "How much is still to come in", tr_c5: "How much you need to pay your team", tr_c6: "Plan next week without dozens of messages",
-  film_eyebrow: "The official film", film_h2: "Your company. Your money. Your future.",
-  film_sub: "We're producing the official MALYZ film: 60 seconds about the journey of someone who built a cleaning company — and decided to run it like one.",
-  film_soon: "Premieres soon", film_caption: "The official 60-second film premieres here. Waitlist members watch it first.",
   ben_eyebrow: "Main benefits", ben_h2: "Everything about your company, in one place",
   b1_eyebrow: "Smart scheduling", b1_h: "Your week organized before it even starts.",
   b1_p: "Every cleaning on a single screen — by day, week or month. Reschedule by dragging, build the day's route and know who's in each home before you leave yours.",
@@ -725,13 +693,12 @@ en: {
   alt_ratings: "MALYZ Reviews Center with the company average and cases that need attention",
   alt_pain_photo: "Cleaning professional finishing a cleaning",
   alt_tr_photo: "Business owner calmly checking on her company",
-  alt_film_cover: "Business owner at her kitchen table, in control of her company"
 },
 es: {
   meta_title: "MALYZ | App para empresas de limpieza — Where cleaners become CEOs.",
   meta_desc: "Construiste tu negocio. Ahora es hora de hacerlo crecer. Organiza tus limpiezas, clientes, equipo y dinero en una sola aplicación. Únete a la lista de espera gratuita.",
   og_locale: "es_US",
-  nav_benefits: "Beneficios", nav_film: "La película", nav_faq: "Preguntas frecuentes",
+  nav_benefits: "Beneficios", nav_faq: "Preguntas frecuentes",
   cta_short: "Entrar en la lista", cta_main: "Quiero unirme a la lista de espera", cta_micro: "Gratis. Sin compromiso.",
   hero_h1: "Construiste tu negocio. Ahora es hora de hacerlo crecer.",
   hero_sub: "Organiza tus limpiezas, clientes, equipo y dinero en una sola aplicación.",
@@ -744,9 +711,6 @@ es: {
   tr_lead: "Sin buscar entre mensajes, sin rehacer cuentas de cabeza, sin descubrir a fin de mes lo que rindió la semana.",
   tr_c1: "Tus limpiezas agendadas", tr_c2: "Quién trabaja en cada casa", tr_c3: "Qué clientas ya pagaron",
   tr_c4: "Cuánto falta por cobrar", tr_c5: "Cuánto necesitas pagar a tu equipo", tr_c6: "Organizar la próxima semana sin decenas de mensajes",
-  film_eyebrow: "La película oficial", film_h2: "Tu empresa. Tu dinero. Tu futuro.",
-  film_sub: "Estamos produciendo la película oficial de MALYZ: 60 segundos sobre el camino de quien construyó una empresa de limpieza — y decidió administrarla como una.",
-  film_soon: "Estreno muy pronto", film_caption: "La película oficial de 60 segundos se estrena aquí. Quienes estén en la lista de espera la ven primero.",
   ben_eyebrow: "Beneficios principales", ben_h2: "Todo lo de tu empresa, en un solo lugar",
   b1_eyebrow: "Agenda inteligente", b1_h: "Tu semana organizada antes de que empiece.",
   b1_p: "Todas las limpiezas en una sola pantalla — por día, semana o mes. Reprograma arrastrando, arma la ruta del día y sabe quién está en cada casa antes de salir de la tuya.",
@@ -815,7 +779,6 @@ es: {
   alt_ratings: "Central de Evaluaciones de MALYZ con el promedio de la empresa y casos que necesitan atención",
   alt_pain_photo: "Profesional de limpieza terminando una limpieza",
   alt_tr_photo: "Empresaria revisando su empresa con tranquilidad",
-  alt_film_cover: "Empresaria en la mesa de la cocina, en control de su empresa"
 }
 };
 const LANG_NAMES = { English: 'en', 'Português': 'pt', 'Español': 'es' };
